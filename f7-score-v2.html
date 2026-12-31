@@ -2,8 +2,9 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="F7 Score">
-<title>F7 Score</title>
+<!-- Nom de l’appli : à changer sur ces deux lignes seulement -->
+<meta name="apple-mobile-web-app-title" content="Clean Flip Score 7">
+<title>Clean Flip Score 7</title>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f2f2f7;--card:#fff;--tx:#111;--mut:#8a8a93;--ac:#4aa3a3;--ok:#20b486;--or:#f08a24;--dg:#ff5d5d}
@@ -97,6 +98,7 @@ const C=['#f2f2f5','#d5c4ad','#e2d067','#c76357','#70bcc6','#6bac6f','#7ec9cb','
 const AV=['🦊','🐙','🦄','🐸','🐼','🦁','🐯','🐵','🐲','🦖','🐧','🦉'],MODS=[2,4,6,8,10];
 const SORTS=['Taux de victoire','Victoires','Score moyen','Flip 7'];
 let S={games:[],tab:'g',view:'tabs',cur:null,sort:0},SI=0,N={name:'',pl:[]};
+const APP=document.title;
 const $=s=>document.querySelector(s);
 const on=(s,f)=>document.querySelectorAll(s).forEach(e=>e.onclick=()=>f(e));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -186,8 +188,8 @@ function swipe(){
    else{const g=S.games.find(x=>x.id===id);go(g.done?'end':'game',id)}};
   w.querySelector('.rm').onclick=()=>ask('Supprimer cette partie ?','Supprimer',()=>{S.games=S.games.filter(x=>x.id!==id);render()},1);
  })}
-async function exp(){const j=JSON.stringify({f7:2,games:S.games}),n='f7-score-'+new Date().toISOString().slice(0,10)+'.json';
- try{const f=new File([j],n,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'F7 Score'});return}}catch(e){if(e&&e.name==='AbortError')return}
+async function exp(){const j=JSON.stringify({f7:2,games:S.games}),n=APP.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-'+new Date().toISOString().slice(0,10)+'.json';
+ try{const f=new File([j],n,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:APP});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{const u=URL.createObjectURL(new Blob([j],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();toast('📤 Fichier exporté');return}catch(e){}
  try{await navigator.clipboard.writeText(j);toast('📋 Sauvegarde copiée')}catch(e){toast('Export impossible ici 😕')}}
 function imp(f){const r=new FileReader();r.onload=()=>{let L;try{const o=JSON.parse(r.result);L=Array.isArray(o)?o:o.games;if(!Array.isArray(L))throw 0}catch(e){return toast('Fichier invalide 😕')}
